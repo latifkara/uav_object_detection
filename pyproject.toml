@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uav-tracker"
+version = "1.0.0"
+description = "Detect, track and lock on to drones from a UAV camera, and steer an ArduCopter over MAVLink."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["uav", "drone", "object-detection", "tracking", "yolo", "mavlink", "ardupilot"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "pyyaml>=6",
+    "supervision>=0.25",
+    "trackers>=2.7",
+    "pymavlink>=2.4.41",
+]
+
+[project.optional-dependencies]
+yolo = ["ultralytics>=8.3"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+uav-track = "uav_tracker.cli:main"
+
+[project.urls]
+Repository = "https://github.com/latifkara/uav_object_detection"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uav_tracker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

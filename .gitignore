@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Models, data and training outputs (published as GitHub release assets instead)
+*.pt
+*.weights
+*.onnx
+runs/
+datasets/
+artifacts/
+artifacts.zip
+
+# Videos (except the small demo clip)
+*.mp4
+!assets/*.mp4
+
+# Local tooling
+.superpowers/
+.vscode/
+.idea/
