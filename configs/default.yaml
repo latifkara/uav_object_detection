@@ -1,0 +1,36 @@
+# uav_tracker default configuration. Every key is optional; missing keys use these values.
+
+detector:
+  weights: null        # path to YOLO weights; null = download the release weights to the cache
+  confidence: 0.35     # minimum detection confidence
+  iou: 0.5             # NMS IoU threshold
+  imgsz: 640           # inference image size (pixels)
+  device: null         # e.g. "cpu", "0" (first GPU); null = auto
+
+tracker:
+  frame_rate: 30       # expected video frame rate, used by ByteTrack
+  lost_track_buffer: 30  # frames a lost track is kept before its ID is dropped
+  activation_threshold: 0.5  # detections above this confidence can start a new track
+
+lock_on:
+  zone_x: [0.25, 0.75]  # lock zone, horizontal fraction of the frame (whole box must be inside)
+  zone_y: [0.05, 0.90]  # lock zone, vertical fraction of the frame
+  min_size: 0.05        # box width OR height must exceed this fraction of the frame
+  duration_s: 10.0      # continuous time in the zone needed to lock
+  grace_s: 0.5          # short dropouts up to this long do not reset the lock timer
+  cooldown_s: 10.0      # a locked target is excluded from new locks for this long
+  locked_display_s: 1.0 # how long the LOCKED state is shown after a lock
+
+controller:
+  yaw_gain: 1.0         # rad/s per unit of horizontal offset (offset is -1..1)
+  max_yaw_rate: 0.8     # rad/s
+  vz_gain: 1.0          # m/s per unit of vertical offset (down is positive)
+  max_vz: 1.0           # m/s
+  forward_gain: 2.0     # m/s per unit of (target_size - box height fraction)
+  max_forward: 3.0      # m/s
+  target_size: 0.15     # desired box height as a fraction of the frame height
+  deadband: 0.05        # offsets smaller than this are treated as zero
+
+vehicle:
+  command_rate_hz: 10.0      # velocity command rate sent to the vehicle
+  lost_target_timeout_s: 1.0 # stop (zero velocity) after the target is lost this long

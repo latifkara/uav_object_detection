@@ -1,0 +1,6 @@
+# Demo settings for assets/demo.mp4: a short clip filmed from a fixed camera, so the
+# drone never stays in the zone for the competition's 10 s. Only the lock time differs
+# from default.yaml; everything else uses the defaults.
+lock_on:
+  duration_s: 3.0
+  cooldown_s: 5.0
