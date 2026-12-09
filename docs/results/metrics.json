@@ -1,0 +1,11 @@
+{
+  "map50": 0.9436,
+  "map50_95": 0.6383,
+  "precision": 0.9509,
+  "recall": 0.9105,
+  "epochs": 60,
+  "imgsz": 640,
+  "train_images": 13134,
+  "test_images": 8349,
+  "dataset": "lgrzybowski/seraphim-drone-detection-dataset (CC BY 4.0)"
+}
